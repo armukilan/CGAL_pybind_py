@@ -237,7 +237,7 @@ A `.pyd` file is the compiled output of your C++ + pybind11 code. Once built, Py
 ```
 cgal_python/
 ├── original/
-│   └── distance.cpp     ← Your pure CGAL C++ code
+│   └── distance.cpp     ← Your pure CGAL C++ code (Add any original CGAL C++ code in this file or in this subdirectory)
 ├── cgal_wrapper.cpp     ← pybind11 bridge between C++ and Python
 ├── CMakeLists.txt       ← Build instructions for CMake
 ├── setup.py             ← Automates the build process
@@ -277,7 +277,7 @@ CGAL Library  (installed via vcpkg)
 ---
 
 #### 1. `original/distance.cpp`
-This is your **pure CGAL C++ code**. It contains the actual geometric computation logic. This file never imports pybind11 or knows anything about Python. It is pure C++ and pure CGAL. The only rule is that instead of `main()`, functions must have a name so the wrapper can call them.
+This is your **pure CGAL C++ code**. It contains the actual geometric computation logic. This file never imports pybind11 or knows anything about Python. It is pure C++ and pure CGAL. The only rule is that instead of `main()`, functions must have a name so the wrapper can call them. Also, make sure that all your pure CGAL code is inside this cpp file or inside this subdirectory. It makes the code clean and organized.
 
 **What it does:**
 - Defines CGAL types like `Kernel`, `Point_2`
@@ -305,7 +305,7 @@ double run_distance(double x1, double y1, double x2, double y2) {
 ---
 
 #### 2. `cgal_wrapper.cpp`
-This is the **pybind11 bridge**. It sits between your C++ code and Python. It does not contain any CGAL logic — it just declares the functions from `distance.cpp` and exposes them to Python using pybind11.
+This is the **pybind11 bridge**. It sits between your C++ code and Python. It does not contain any CGAL logic — it just declares the functions from `distance.cpp` (or any other cpp file) and exposes them to Python using pybind11.
 
 **What it does:**
 - Declares functions from `distance.cpp` so it can call them
